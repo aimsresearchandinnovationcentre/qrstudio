@@ -8,11 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = h.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
   const image = `${protocol}://${host}/og.png`;
   return {
-    title: "FlowQR — Dynamic QR Studio",
-    description: "Create editable QR codes for links, contacts, Wi-Fi, events, email, SMS, and more.",
+    title: "AIMS RIC QR",
+    description: "The dynamic QR code platform for AIMS Research & Innovation.",
     icons: { icon: "/favicon.svg" },
-    openGraph: { title: "Create once. Update anytime.", description: "Dynamic QR codes that never need reprinting.", images: [image] },
-    twitter: { card: "summary_large_image", title: "FlowQR", description: "Create once. Update anytime.", images: [image] },
+    openGraph: { title: "AIMS RIC QR", description: "Create once. Update anytime. Never reprint.", images: [image] },
+    twitter: { card: "summary_large_image", title: "AIMS RIC QR", description: "Dynamic QR codes for AIMS Research & Innovation.", images: [image] },
   };
 }
 
