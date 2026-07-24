@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-type QR={id:number;slug:string;name:string;type:string;data:string;active:boolean;scans:number;createdAt:string};
+type Role="admin"|"editor"|"viewer";type QR={id:number;slug:string;name:string;type:string;data:string;active:boolean;scans:number;createdAt:string};
 const TYPES=["Link","vCard","Wi-Fi","Event","Email","SMS","Text","Phone"];
 const icons:Record<string,string>={Link:"↗",vCard:"◉","Wi-Fi":"⌁",Event:"▣",Email:"@",SMS:"✦",Text:"T",Phone:"☎"};
 const empty:Record<string,Record<string,string>>={Link:{url:"https://"},vCard:{firstName:"",lastName:"",jobTitle:"",company:"",phone:"",email:"",website:""},"Wi-Fi":{ssid:"",password:"",security:"WPA"},Event:{title:"",location:"",start:"",end:""},Email:{email:"",subject:"",message:""},SMS:{phone:"",message:""},Text:{text:""},Phone:{phone:""}};
-export default function Studio(){
+export default function Studio({currentUser:_currentUser}:{currentUser:{email:string;name:string;role:Role}}){
  const [items,setItems]=useState<QR[]>([]),[open,setOpen]=useState(false),[editing,setEditing]=useState<QR|null>(null),[type,setType]=useState("Link"),[name,setName]=useState(""),[data,setData]=useState<Record<string,string>>(empty.Link),[query,setQuery]=useState(""),[filter,setFilter]=useState("All"),[toast,setToast]=useState("");
  const load=()=>fetch("/api/codes").then(r=>r.json()).then(x=>setItems(x.codes||[]));useEffect(()=>{load()},[]);
  const filtered=useMemo(()=>items.filter(x=>(filter==="All"||x.type===filter)&&x.name.toLowerCase().includes(query.toLowerCase())),[items,filter,query]);
